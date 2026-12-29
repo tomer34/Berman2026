@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סיכום שנת 2026 – הספרייה הרפואית ע״ש ברמן</title>
+<meta name="claude:search" content="Interactive Hebrew flipbook: 2026 year in review of the Berman Medical Library (Hebrew University, Ein Kerem). Library instruction and tours, visiting groups, events, new AI tools and databases (UpToDate, Web of Science Research Assistant, Osmosis AI, Covidence), new catalog interface, and contact channels. 3D page flip, section tabs, search, share links.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Assistant:wght@400;600;700&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --W:440px; --H:600px;
+    --ink:#1d2433; --muted:#5d6676; --paper:#fffdf8;
+    --c1:#16b8cf; --c2:#2f6fe4; --c3:#5a3fd2;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    font-family:"Assistant",system-ui,sans-serif;color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 80% -10%, #dff6fb 0%, transparent 60%),
+      radial-gradient(900px 500px at 0% 110%, #e9e4ff 0%, transparent 60%),
+      #eef2f7;
+    overflow:hidden;
+  }
+  button{font:inherit;cursor:pointer}
+  a{color:var(--c2);font-weight:600;text-decoration:none;unicode-bidi:isolate;overflow-wrap:anywhere}
+  a:hover{text-decoration:underline}
+
+  .top{position:fixed;inset:0 0 auto 0;height:64px;display:flex;align-items:center;gap:12px;padding:0 20px;z-index:50}
+  .brand{font-family:"Rubik";font-weight:700;font-size:17px;white-space:nowrap}
+  .brand small{display:block;font-family:"Assistant";font-weight:400;color:var(--muted);font-size:13px}
+  .search{position:relative;margin-inline-start:auto;width:min(360px,48vw)}
+  .search input{width:100%;height:42px;border-radius:21px;border:1px solid #d5dbe5;background:#fff;padding:0 42px 0 16px;font:inherit;font-size:15px;outline:none;transition:box-shadow .2s,border-color .2s}
+  .search input:focus{border-color:var(--c2);box-shadow:0 0 0 4px #2f6fe422}
+  .search svg{position:absolute;right:14px;top:12px;width:18px;height:18px;stroke:var(--muted)}
+  .results{position:absolute;top:48px;inset-inline:0;background:#fff;border-radius:14px;box-shadow:0 18px 40px #1d243333;overflow:auto;max-height:70vh;display:none}
+  .results.open{display:block}
+  .results button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;text-align:right;padding:11px 14px;font-size:15px;color:var(--ink)}
+  .results button:hover,.results button.hl{background:#f1f5fb}
+  .results .num{flex:none;min-width:26px;height:26px;padding:0 6px;border-radius:13px;color:#fff;display:grid;place-items:center;font-weight:700;font-size:12.5px}
+  .results .none{padding:14px;color:var(--muted)}
+  .icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid #d5dbe5;background:#fff;display:grid;place-items:center;transition:transform .15s, background .2s}
+  .icon-btn:hover{transform:translateY(-1px);background:#f6f9fd}
+  .icon-btn svg{width:19px;height:19px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  .stage{position:fixed;inset:64px 0 76px 0;display:grid;place-items:center}
+  .viewport{position:relative}
+  .viewport.mobile{overflow:hidden;border-radius:6px}
+  .scaler{position:absolute;left:0;top:0;transform-origin:0 0;width:calc(var(--W)*2);height:var(--H)}
+  .book{position:absolute;inset:0;direction:ltr;perspective:2600px;transition:transform .7s cubic-bezier(.645,.045,.355,1)}
+  .leaf{position:absolute;left:0;top:0;width:50%;height:100%;transform-origin:right center;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.645,.045,.355,1)}
+  .leaf.turned{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);direction:rtl;overflow:hidden;cursor:pointer;box-shadow:0 14px 34px #1d243326}
+  .face.front{border-radius:10px 0 0 10px}
+  .face.back{transform:rotateY(180deg);border-radius:0 10px 10px 0}
+  .face.front::before,.face.back::before{content:"";position:absolute;top:0;bottom:0;width:46px;pointer-events:none;z-index:5}
+  .face.front::before{right:0;background:linear-gradient(to left,#0000002a,#00000008 40%,transparent)}
+  .face.back::before{left:0;background:linear-gradient(to right,#0000002a,#00000008 40%,transparent)}
+  .face::after{content:"";position:absolute;bottom:0;width:0;height:0;transition:width .25s,height .25s;z-index:6;pointer-events:none}
+  .face.front::after{left:0;background:linear-gradient(45deg,#fff 0 50%,#00000022 50%, #0000 70%);border-radius:0 10px 0 0}
+  .face.back::after{right:0;background:linear-gradient(-45deg,#fff 0 50%,#00000022 50%, #0000 70%);border-radius:10px 0 0 0}
+  .face:hover::after{width:46px;height:46px}
+  .face.cover::after,.face.backcover::after{display:none}
+
+  .tabs{position:absolute;left:0;right:0;top:-32px;display:flex;justify-content:center;gap:8px;z-index:0;transition:opacity .4s}
+  .tabs.hide{opacity:0;pointer-events:none}
+  .tab{position:relative;width:46px;height:38px;border:0;border-radius:9px 9px 0 0;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:flex-start;justify-content:center;padding:6px 0;transform:translateY(8px);transition:transform .2s;box-shadow:inset 0 -8px 10px -8px #0004}
+  .tab:hover,.tab.on{transform:translateY(0)}
+  .tab .tip{position:absolute;bottom:46px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:#fff;font-weight:600;font-size:13px;padding:6px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s;direction:rtl;z-index:9}
+  .tab:hover .tip{opacity:1}
+
+  .pg{position:absolute;inset:0;padding:38px 38px 46px;display:flex;flex-direction:column}
+  .pg>*{flex-shrink:0}
+  .pgno{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12px;color:#9aa3b2;letter-spacing:.05em}
+
+  .cover,.backcover{background:linear-gradient(160deg,var(--c1) 0%,var(--c2) 55%,var(--c3) 100%)!important;color:#fff}
+  .cover{background:linear-gradient(180deg,#0a2e4a22 0%,#12307f33 42%,#1c1f6a22 100%),url(img/cover.jpg) center/cover!important}
+  .backcover{background:linear-gradient(180deg,#0a2e4a99 0%,#12307fb0 45%,#1c1f6a55 80%,#1c1f6a40 100%),url(img/back.jpg) center/cover!important}
+  .cover .pg,.backcover .pg{align-items:center;justify-content:center;text-align:center;padding:30px 40px}
+  .cover .pg{justify-content:flex-start;padding-top:124px}
+  .titlebox{background:#00918061;border:1px solid #ffffff66;border-radius:12px;padding:6px 14px 8px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-shadow:0 10px 30px #0005}
+  .toplogos{position:absolute;top:0;left:0;right:0;height:96px;padding:0 26px;display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:10px 0 0 0;box-shadow:0 8px 22px #0000004d;z-index:2}
+  .toplogos::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:linear-gradient(90deg,#16b8cf,#2f6fe4,#5a3fd2)}
+  .tl{background:none;padding:0;display:grid;place-items:center}
+  .tl img{display:block;width:auto}
+  .logo{background:#fff;border-radius:16px;padding:10px 18px;box-shadow:0 10px 24px #0003;margin-bottom:14px}
+  .logo img{display:block;width:92px;height:auto}
+  .cover h1{font-family:"Amatic SC";font-size:40px;line-height:.9;margin:0 0 2px;text-shadow:0 3px 14px #000c,0 1px 3px #000a}
+  .cover .year{font-family:"Amatic SC";font-size:62px;line-height:.8;margin:0 0 2px;text-shadow:0 4px 18px #000c,0 1px 3px #000a;letter-spacing:.02em}
+  .cover h2{font-family:"Rubik";font-weight:700;font-size:18px;margin:0;text-shadow:0 2px 10px #000c,0 1px 2px #000a}
+  .cover .sub{margin:2px 0 0;font-size:11px;font-weight:700;text-shadow:0 2px 8px #000c,0 1px 2px #000a}
+  .cover .art{width:84px;height:64px;margin:10px 0 8px;filter:drop-shadow(0 4px 10px #0006)}
+  .cover .credit,.backcover .credit{position:absolute;right:14px;bottom:10px;font-size:9.5px;color:#fff;opacity:.85;text-shadow:0 1px 4px #000c,0 0 2px #000a}
+  .cover .hint{position:absolute;left:16px;bottom:18px;background:#fff;color:#007a6d;border:2px solid #fff;font-size:17px;font-weight:800;padding:11px 22px;text-shadow:none;box-shadow:0 6px 20px #0006;animation:pulse 2.2s infinite,glow 2.2s infinite}
+  @keyframes glow{0%,100%{box-shadow:0 6px 20px #0006,0 0 0 0 #ffffffaa}50%{box-shadow:0 6px 20px #0006,0 0 0 10px #ffffff00}}
+  .hint{display:inline-flex;align-items:center;gap:8px;background:#ffffff38;border:1px solid #ffffff88;text-shadow:0 1px 6px #0008;padding:9px 18px;border-radius:30px;font-weight:600;animation:pulse 2.2s infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  .floaty{animation:float 5s ease-in-out infinite}
+  .floaty2{animation:float 6s ease-in-out infinite reverse}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--c2)}
+  h3{font-family:"Rubik";font-size:25px;margin:6px 0 12px;line-height:1.2}
+  p{margin:0 0 10px}
+  .lead{color:#323b4d;font-size:14.4px;line-height:1.5;margin:0 0 9px}
+  .sig{margin-top:6px;font-weight:700;color:var(--c2)}
+
+  .band{margin:-38px -38px 14px;padding:26px 38px 16px;color:#fff;position:relative;overflow:hidden}
+  .band .big{font-family:"Amatic SC";font-size:96px;line-height:.8;position:absolute;left:24px;top:14px;opacity:.28}
+  .band .eyebrow{color:#ffffffcc}
+  .band h3{margin:4px 0 0;font-size:23px;max-width:84%}
+
+  .toc{display:grid;gap:4px}
+  .toc button{display:flex;align-items:center;gap:12px;border:0;background:#f4f7fb;border-radius:12px;padding:4px 12px;text-align:right;font-size:15px;line-height:1.25;color:var(--ink);transition:background .2s,transform .2s}
+  .toc button:hover{background:#e8effa;transform:translateX(-4px)}
+  .toc .num{flex:none;width:28px;height:28px;border-radius:8px;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+  .toc small{display:block;color:var(--muted);font-size:12.5px;font-weight:400;margin-top:1px}
+  .toc .pgn{margin-inline-start:auto;color:#9aa3b2;font-size:13px;font-weight:600}
+
+  .pill{display:inline-block;font-size:12.5px;font-weight:600;border-radius:14px;padding:3px 10px;background:#f1f4f9;margin:0 0 4px 4px}
+  .pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+  .pills .pill{margin:0}
+  .box{border-radius:12px;padding:11px 14px;margin-bottom:11px;font-size:14.5px;line-height:1.45;background:var(--tint)}
+  .box b{color:var(--qc)}
+  .sub-h{font-family:"Rubik";font-weight:700;font-size:15px;margin:2px 0 6px;color:var(--qc)}
+
+  .cards{display:grid;gap:8px}
+  .card{display:flex;gap:11px;align-items:stretch;background:#f7f9fc;border-radius:12px;overflow:hidden}
+  .card img{flex:none;width:104px;object-fit:cover;display:block}
+  .card .tx{padding:7px 10px 7px 0;font-size:12.6px;line-height:1.38}
+  .card .tx b{display:block;font-size:14px;margin-bottom:2px;color:var(--qc);line-height:1.25}
+  .cards.three .card img{width:124px}
+  .cards.three{gap:11px}
+
+  .trio{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:8px}
+  .trio img{grid-column:span 2;width:100%;aspect-ratio:1.25;object-fit:cover;border-radius:10px;display:block}
+
+  .big{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+  .big .item{padding:12px 14px;margin:0}
+  .big .item h4{font-size:16.5px;margin-bottom:6px}
+  .big .item ul{font-size:14px;line-height:1.45}
+  .big .item li{margin-bottom:3px}
+  .big .box{font-size:14.5px;line-height:1.5;padding:12px 14px;margin:0}
+  .big .logos img{height:64px}
+  .item{background:#f7f9fc;border-radius:14px;padding:10px 13px 11px;margin-bottom:10px}
+  .item .hd{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .item .date{font-size:12px;font-weight:700;color:#fff;background:var(--qc);border-radius:10px;padding:2px 9px}
+  .item h4{font-family:"Rubik";font-size:15.5px;margin:0 0 4px;line-height:1.25}
+  .item ul{margin:0;padding:0 16px 0 0;font-size:13px;line-height:1.4}
+  .item li{margin-bottom:2px}
+  .item li::marker{color:var(--qc)}
+  .logos{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .logos img{height:40px;width:auto;border-radius:6px;display:block}
+  .shot{width:100%;border-radius:8px;border:1px solid #e1e6ee;margin:4px 0 6px;display:block}
+
+  .ways{display:grid;gap:8px;margin-top:2px}
+  .ways div{display:flex;gap:11px;align-items:center;background:#f4f7fb;border-radius:12px;padding:9px 12px;font-size:14px;line-height:1.35}
+  .ways .ic{flex:none;width:34px;height:34px;border-radius:10px;background:#fff;display:grid;place-items:center;font-size:17px;box-shadow:0 2px 6px #1d24331a}
+  .ways b{display:block}
+
+  .backcover h3{font-size:30px}
+  .backcover .card2{background:#ffffff22;border:1px solid #ffffff44;border-radius:16px;padding:14px 20px;line-height:1.8;font-size:15.5px;margin-top:10px}
+  .backcover .year2{font-family:"Amatic SC";font-size:90px;line-height:.8;margin:6px 0}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:20px;padding:6px 12px;background:#f1f4f9}
+  .chip.link{border:0;color:var(--c2)}
+
+  .bottom{position:fixed;inset:auto 0 0 0;height:76px;display:flex;align-items:center;justify-content:center;gap:14px;z-index:40}
+  .nav{width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);display:grid;place-items:center;transition:transform .15s,opacity .2s}
+  .nav:hover{transform:scale(1.07)}
+  .nav:disabled{opacity:.25;cursor:default;transform:none}
+  .nav svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .progress{width:min(300px,40vw);display:grid;gap:6px;text-align:center;font-size:13px;color:var(--muted)}
+  .bar{height:5px;border-radius:5px;background:#d9dfe8;overflow:hidden;direction:rtl}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c3),var(--c1));border-radius:5px;transition:width .6s}
+  .toast{position:fixed;bottom:92px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:24px;opacity:0;transition:.3s;z-index:60;font-weight:600}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:819px){
+    .top{padding:0 12px;gap:8px}
+    .brand{display:none}
+    .search{width:auto;flex:1}
+    .tabs{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .leaf,.book{transition-duration:.01s!important}
+    .hint,.floaty,.floaty2{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">הספרייה הרפואית ע״ש ברמן<small>סיכום שנת 2026</small></div>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="חיפוש בחוברת… (למשל: UpToDate)" autocomplete="off" aria-label="חיפוש">
+    <div class="results" id="results" role="listbox"></div>
+  </div>
+  <button class="icon-btn" id="share" title="העתקת קישור לעמוד הזה" aria-label="העתקת קישור">
+    <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+  </button>
+  <button class="icon-btn" id="sound" title="צליל דפדוף" aria-label="צליל דפדוף">
+    <svg viewBox="0 0 24 24" id="soundIcon"></svg>
+  </button>
+</header>
+
+<main class="stage">
+  <div class="viewport" id="viewport">
+    <div class="scaler" id="scaler">
+      <div class="book" id="book">
+        <div class="tabs" id="tabs"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="bottom">
+  <button class="nav" id="next" aria-label="הבא"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+  <div class="progress"><span id="pageLabel">כריכה</span><div class="bar"><i id="barFill"></i></div></div>
+  <button class="nav" id="prev" aria-label="הקודם"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== CONTENT – edit here ===================== */
+const SECTIONS = [
+  { n:1, name:"תמיכה במחקר",          color:"#2aa36b", from:4,  to:6,  sum:"סקירות שיטתיות, פרסום פתוח ומדדי תוצרת מחקרית" },
+  { n:2, name:"מערכת CRIS האוניברסיטאית", color:"#6a8f1d", from:7, to:7, sum:"מה זה ולמה זה חשוב" },
+  { n:3, name:"בינה מלאכותית ומאגרים", color:"#d4407e", from:8, to:10, sum:"UpToDate, Web of Science, Osmosis, Covidence" },
+  { n:4, name:"קטלוג ולומדה",         color:"#e39a1c", from:11, to:11, sum:"HUJIFIND והלומדה להכרת הספרייה" },
+  { n:5, name:"הדרכות וסיורים",       color:"#16a9c4", from:12, to:13, sum:"מי הגיעו ואיפה פגשנו" },
+  { n:6, name:"אירוחים וביקורים",     color:"#2f7fe4", from:14, to:16, sum:"תוכניות לימוד, קבוצות ופתיחת שנה" },
+  { n:7, name:"אירועים וקהילה",       color:"#6d43d6", from:17, to:18, sum:"האוס, הפיט, חנוכה ועוד" },
+  { n:8, name:"צרו קשר",              color:"#1f9b8e", from:19, to:19, sum:"ערוצי הקשר שלנו" },
+];
+const S = i => SECTIONS[i-1];
+const MAIL = "mdlibinfo@savion.huji.ac.il", OAMAIL = "openaccess@savion.huji.ac.il";
+const BLOG = "https://huji-il.libguides.com/blogs/whatsnew/15208";
+const LINKTREE = "https://linktr.ee/berman_medical_library";
+const TOUR_HE = "https://tomer34.github.io/berman/", TOUR_EN = "https://tomer34.github.io/english/", TOUR_GUIDE = "https://huji-il.libguides.com/tour";
+/* ================================================================ */
+
+const W = 440, H = 600;
+const ICON = {
+  click:'<path d="M9 9l5 12 1.8-5.2L21 14z"/><path d="M7.2 2.2 8 5.1M5.1 8H2.2M12 3.5l-1 2.5M5 12l-2 1.5"/>',
+  on:'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',
+  off:'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/>'
+};
+
+const pages = []; // pages[0] = page 1
+function band(si, title){
+  const s=S(si);
+  return `<div class="band" style="background:linear-gradient(135deg,${s.color},${s.color}cc)"><span class="big">0${s.n}</span><div class="eyebrow">${s.name}</div><h3>${title}</h3></div>`;
+}
+function wrap(si, inner){
+  const s=S(si);
+  return `<div class="pg" style="--qc:${s.color};--tint:${s.color}14">${inner}</div>`;
+}
+function add(p){ pages.push(p); }
+const txt = h => h.replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
+
+/* 1 – cover */
+add({cls:"cover", title:"כריכה", html:`
+  <div class="pg">
+    <div class="toplogos">
+      <span class="tl"><img src="img/logo-medlib.png" alt="הספרייה הרפואית" style="height:72px"></span>
+      <span class="tl"><img src="img/logo-huji.jpg" alt="האוניברסיטה העברית בירושלים" style="height:42px;mix-blend-mode:multiply"></span>
+      <span class="tl"><img src="img/logo-authority.jpg" alt="רשות הספריות – The Library Authority" style="height:64px;mix-blend-mode:multiply"></span>
+    </div>
+    <div class="titlebox">
+      <div class="year">2026</div>
+      <h1>סיכום שנה</h1>
+      <h2>הספרייה הרפואית ע״ש ברמן</h2>
+      <p class="sub">שנה עמוסה, מלאת פעילות ועשייה</p>
+    </div>
+    <svg class="art" viewBox="0 0 250 190" aria-hidden="true">
+      <circle cx="125" cy="98" r="88" fill="#ffffff1c"/>
+      <g stroke="#fff" stroke-opacity=".4" stroke-width="1.2" fill="none"><path d="M24 40 L62 66 L40 110 L78 138"/><path d="M226 36 L188 64 L212 108 L172 134"/><path d="M62 66 L125 20 L188 64"/></g>
+      <g fill="#fff"><circle cx="24" cy="40" r="3" fill-opacity=".7"/><circle cx="62" cy="66" r="4" fill-opacity=".85"/><circle cx="40" cy="110" r="3" fill-opacity=".6"/><circle cx="78" cy="138" r="2.6" fill-opacity=".6"/><circle cx="226" cy="36" r="3" fill-opacity=".7"/><circle cx="188" cy="64" r="4" fill-opacity=".85"/><circle cx="212" cy="108" r="3" fill-opacity=".6"/><circle cx="172" cy="134" r="2.6" fill-opacity=".6"/><circle cx="125" cy="20" r="4.5"/></g>
+      <g class="floaty">
+        <path d="M125 160 C106 148 76 146 48 152 L48 90 C76 84 106 87 125 100 Z" fill="#fff"/>
+        <path d="M125 160 C144 148 174 146 202 152 L202 90 C174 84 144 87 125 100 Z" fill="#eafaf7"/>
+        <path d="M125 100 V160" stroke="#0a8f84" stroke-width="1.5"/>
+        <path d="M48 152 C76 146 106 148 125 160 C144 148 174 146 202 152 V158 C174 152 144 154 125 166 C106 154 76 152 48 158Z" fill="#067a70"/>
+        <path d="M62 132 H92 L100 120 L109 142 L117 128 H188" fill="none" stroke="#00a994" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="125" cy="62" r="34" fill="#fff" stroke="#00a994" stroke-width="3"/>
+        <rect x="119" y="42" width="12" height="40" rx="3.5" fill="#00a994"/><rect x="105" y="56" width="40" height="12" rx="3.5" fill="#00a994"/><circle cx="125" cy="62" r="4.5" fill="#fff"/>
+      </g>
+      <g fill="#fff"><path d="M200 30 l2.5 -7 2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5z"/><path d="M42 24 l2 -5 2 5 5 2 -5 2 -2 5 -2 -5 -5 -2z" fill-opacity=".8"/></g>
+    </svg>
+    <span class="hint">לחצו לפתיחה ←</span>
+    <span class="credit">צילום: יונית שילר</span>
+  </div>`});
+
+/* 2 – preface */
+add({title:"פתח דבר", text:"פתח דבר שנת 2026 שנה עמוסה אתגרים מלחמה איראן", html:`
+  <div class="pg">
+    <div class="eyebrow">פתח דבר</div>
+    <h3>שנה עמוסה, מלאת עשייה</h3>
+    <p class="lead">שנת 2026 הייתה בספרייה הרפואית ע״ש ברמן שנה עמוסה, מלאת פעילות ועשייה – וגם שנה מלאת אתגרים. המלחמה עם איראן ושאר המתחים ליוו אותנו לאורך השנה, והזכירו עד כמה חשוב לעמוד לצד הקהילה שלנו.</p>
+    <p class="lead">גם בתקופות האלה המשכנו לפעול, בשיתוף פעולה עם הספריות האחרות ברשות הספריות ועם יחידות נוספות בשתי הפקולטות שאנו משרתים. הדרכנו מאות סטודנטיות/ים, מתמחות/ים וחוקרות/ים – בספרייה, בזום ובהקלטות; אירחנו קבוצות ואירועים; ופתחנו לכם דלתות למשאבים חדשים, מכלי בינה מלאכותית ועד קטלוג מחודש.</p>
+    <p class="lead">בחוברת הזאת ריכזנו את השנה לפי נושאים, עם תמונות מהדרך. תודה לכל הקהילה שהגיעה, שאלה והתעניינה – סטודנטיות/ים, מרצות/ים, חוקרות/ים, קלינאיות/ים ואורחות/ים.</p>
+    <p class="lead">ובסוף: אנחנו כאן בשבילכם. אל תהססו לפנות אלינו בדוא״ל <a href="mailto:mdlibinfo@savion.huji.ac.il">mdlibinfo@savion.huji.ac.il</a>, ונשמח לראות אתכן/ם בספרייה גם בשנה הבאה.</p>
+    <div class="sig">צוות הספרייה הרפואית ע״ש ברמן</div>
+  </div>`});
+
+/* 3 – TOC */
+add({title:"תוכן העניינים", text:"תוכן עניינים", html:`
+  <div class="pg">
+    <div class="eyebrow">תוכן העניינים</div>
+    <h3 style="margin:2px 0 14px">מה בחוברת?</h3>
+    <div class="toc">${SECTIONS.map(s=>`
+      <button data-go="${s.from}"><span class="num" style="background:${s.color}">${s.n}</span><span>${s.name}<small>${s.sum}</small></span><span class="pgn">עמ׳ ${s.from}</span></button>`).join("")}
+    </div>
+  </div>`});
+
+/* cards helper */
+function cardPage(si, title, cards, three){
+  return wrap(si, `${band(si,title)}<div class="cards ${three?"three":""}">${cards.map(c=>`
+    <div class="card"><img src="img/${c[0]}.jpg" alt="${c[1]}" loading="lazy"><div class="tx"><b>${c[1]}</b>${c[2]}</div></div>`).join("")}</div>`);
+}
+/* items */
+function item(si, date, title, lis){
+  return `<div class="item" style="--qc:${S(si).color}"><div class="hd"><span class="date">${date}</span></div><h4>${title}</h4><ul>${lis.map(l=>`<li>${l}</li>`).join("")}</ul></div>`;
+}
+const it13a=["פלטפורמה לסקירות שיטתיות, סקירות מיפוי ומהירות וסקירות ספרות, נוחה לעבודה מרובת משתתפות/ים.","לחוקרות/ים ולסטודנטיות/ים של הפקולטה לרפואה בלבד.","המכסה השנתית מוגבלת: לפתיחת Review פנו אל <a href=\"mailto:"+MAIL+"\">"+MAIL+"</a>."];
+const it13b=["מזינים שם מו״ל או כתב עת, והמערכת בודקת אם הם כלולים בהסכמים או זכאים לתמיכת הקרן (ב-Chrome בלבד)."];
+const it14a=["חיפוש רוחבי עם השלמה אוטומטית: ספרים, מאמרים, תיזות, פרקים, כתבי עת וסרטים מכל קמפוסי האוניברסיטה.","עשרות סננים, כולל נושאי MeSH.","עוזר מחקר AI (בכניסה עם שם משתמש וסיסמה) וניהול מחקר אישי.","השאלה בין-ספרייתית ומדריכי הספרייה. זמין בעברית, באנגלית ובערבית, בכל מכשיר."];
+const itS1=["ספרנים/ות הם שותפות/ים לצוות הסקירה, החל משלב התכנון.","<b>תכנון:</b> עזרה בניסוח שאלת המחקר, בהגדרת קריטריונים ובבחירת מאגרי המידע.","<b>חיפוש:</b> בניית אסטרטגיית חיפוש שיטתית וביצועה במאגרים השונים.","<b>כתיבה:</b> תיעוד החיפוש ותרומה לפרק השיטות של הסקירה, בליווי עד לדיווח."];
+const itS2=["אנשי מקצוע בספרייה מלווים סקירות שיטתיות וסקירות מיפוי (Scoping Reviews) של חוקרות/ים בפקולטה.","מנוי Covidence שרכשה הספרייה משלים את השותפות: הצוות עובד על הסקירה באותה פלטפורמה, ולא בקבצים מפוזרים."];
+/* 15-16 – research output metrics */
+add({title:"שירות מדדי תוצרת מחקרית", si:1, text:"שירות מדדי תוצרת מחקרית ביבליומטריה 100 פניות חוקרים יחידות הפקולטה לרפואה רפואת שיניים הדסה עבודה ביבליומטרית על פרסומי חוקרים הערכת תוצרת אקדמית פנייה דוא״ל טלפון", html: wrap(1, `
+  ${band(1,"שירות מדדי תוצרת מחקרית")}
+  <div style="display:flex;flex-direction:column;gap:20px;margin-top:10px">
+  <div style="display:flex;align-items:center;gap:12px;margin:0;padding:9px 12px;border-radius:14px;background:linear-gradient(135deg,${S(1).color},${S(1).color}cc);color:#fff">
+    <div style="font-family:'Amatic SC';font-size:58px;font-weight:700;line-height:.9;flex:none"><span dir="ltr">100+</span></div>
+    <div style="font-size:13.5px;line-height:1.35"><b>פניות של חוקרות/ים ויחידות</b><br>בשתי הפקולטות ובבית החולים הדסה</div>
+  </div>
+  <div style="margin-bottom:-10px">${item(1,"2026","עבודה ביבליומטרית על פרסומי חוקרות/ים",["איסוף וניתוח של פרסומי חוקרות/ים וקבוצות מחקר.","מדדים ביבליומטריים ברמת החוקר/ת, היחידה והמחלקה."])}</div>
+  <div style="margin-bottom:-10px">${item(1,"2026","הערכת תוצרת אקדמית",["הערכה מבוססת נתונים של התוצרת המחקרית של יחידות, מחלקות וחוקרות/ים."])}</div>
+  <div class="box" style="margin:0;font-size:13.5px"><b>איך פונים?</b><br><a href="mailto:${MAIL}">${MAIL}</a><br>טלפון: <a href="tel:026758791" dir="ltr">02-6758791</a></div></div>`)});
+
+add({title:"שותפות בסקירות שיטתיות", si:1, text:"ייעץ מתקדם תמיכה במחקר שותפות ספרנים תכנון כתיבה סקירות שיטתיות סקירות ממפות מיפוי כ-30 בשנה "+txt(itS1.join(" ")+itS2.join(" ")), html: wrap(1, `
+  ${band(1,"ייעץ מתקדם")}
+  <div style="display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:9px 12px;border-radius:14px;background:linear-gradient(135deg,${S(1).color},${S(1).color}cc);color:#fff">
+    <div style="font-family:'Amatic SC';font-size:56px;font-weight:700;line-height:.9;flex:none"><span dir="ltr">~30</span></div>
+    <div style="font-size:13.5px;line-height:1.35"><b>סקירות שיטתיות וסקירות ממפות בשנה</b><br>הספרייה שותפה בתכנון ובכתיבה</div>
+  </div>
+  ${item(1,"שותפות","הספרנים/ות כחלק מצוות הכתיבה",itS1)}
+  ${item(1,"2026","ליווי סקירות בפקולטה לרפואה",itS2)}`)});
+
+const FINDER_URL="https://libraries.huji.ac.il/%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA-%D7%9C%D7%97%D7%99%D7%A4%D7%95%D7%A9-%D7%9B%D7%AA%D7%91%D7%99-%D7%A2%D7%AA-%D7%95%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%94%D7%96%D7%9B%D7%90%D7%99%D7%9D-%D7%9C%D7%9E%D7%99%D7%9E%D7%95%D7%9F-%D7%91%D7%A4%D7%A8%D7%A1%D7%95%D7%9D-%D7%94%D7%A4%D7%AA%D7%95%D7%97";
+const AGR_URL="https://huji-il.libguides.com/c.php?g=859434&p=8814504", FUND_URL="https://huji-il.libguides.com/open_access/fund", OAM="openaccess@savion.huji.ac.il";
+const lite=(si,t,l)=>`<div class="item" style="--qc:${S(si).color};padding:8px 12px;margin-bottom:8px"><h4 style="margin:0 0 4px">${t}</h4><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+const ita=["Springer (ללא Nature), Elsevier (ללא Cell Press), Sage, Taylor &amp; Francis, Wiley, Cambridge UP, Oxford UP (200 ליש״ט במקום 2,000), ACS (Q1 ב-JCR, עד 2 מאמרים לחוקר/ת בשנה) ועוד. <a href=\""+AGR_URL+"\" target=\"_blank\" rel=\"noopener\">לרשימה המלאה</a>"];
+const itb=["<b>מאמרים שאינם בהסכמים:</b> כתב עת ב-10% העליונים ב-JCR והמבקש/ת הוא/היא ה-PI; 50% מה-APC (עד 500$ – מלא), פנייה אחת בשנה.","<b>ספרים עיוניים:</b> מו״ל בדירוג A+, 50% מהעלות או עד 5,000$, פנייה אחת לשלוש שנים.","<b>הגשה:</b> בטופס אחרי אישור המו״ל; אין שריון מראש או החזר רטרואקטיבי. <a href=\""+FUND_URL+"\" target=\"_blank\" rel=\"noopener\">פרטי הקרן</a> · <a href=\"mailto:"+OAM+"\">"+OAM+"</a>"];
+add({title:"פרסום בגישה פתוחה", si:1, text:"פרסום בגישה פתוחה Open Access מערכת לבדיקת זכאות למימון חדש איתור כתבי עת וספרים מימון הסכמים עם מו״לים קרן לתמיכה בפרסום פתוח מלמד APC "+txt(it13b.join(" ")+ita.join(" ")+itb.join(" ")), html: wrap(1, `
+  ${band(1,"פרסום בגישה פתוחה")}
+  <div class="item" style="--qc:${S(1).color};position:relative;padding:11px 13px;margin-bottom:8px;background:linear-gradient(135deg,${S(1).color}14,#fff)"><span style="position:absolute;left:12px;bottom:12px;background:#e5484d;color:#fff;font-size:12px;font-weight:800;border-radius:10px;padding:2px 10px">חדש!</span>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:3px"><span style="font-size:26px">🔎</span><h4 style="margin:0;font-size:14.5px;line-height:1.25">מערכת לבדיקת זכאות למימון פרסום בגישה פתוחה</h4></div>
+    <div style="font-size:13px;line-height:1.4;margin-bottom:6px">מערכת חדשה של רשות הספריות: מזינים שם של ספר, מאמר, מו״ל או כתב עת, והיא בודקת אם הם כלולים בהסכמים או זכאים לתמיכת הקרן, ומציגה את התנאים (ב-Chrome בלבד).</div>
+    <a href="${FINDER_URL}" target="_blank" rel="noopener" style="display:inline-block;background:${S(1).color};color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;border-radius:20px;padding:6px 16px">למערכת הבדיקה ←</a>
+  </div>
+  ${lite(1,"הסכמים עם מו״לים",ita)}
+  ${lite(1,"הקרן לתמיכה בפרסום פתוח",itb)}`)});
+
+/* CRIS */
+const itc1=["מערכת מוסדית מרכזית (Current Research Information System) שמרכזת את נתוני התוצרת המחקרית של האוניברסיטה: פרסומים, חוקרות/ים ויחידות."];
+const itc3=["<b>נראות:</b> הפרסומים והפעילות המחקרית מוצגים בצורה מסודרת.","<b>קידום:</b> נתונים מדויקים תומכים בהערכה אקדמית ובקידום.","<b>מדדים:</b> בסיס אמין לחישוב מדדים ביבליומטריים.","<b>תקצוב:</b> נתוני התוצרת משמשים את המוסד להערכה ולתקצוב.","<b>דירוגים בינלאומיים:</b> נתונים שלמים משפרים את הייצוג של האוניברסיטה בדירוגים."];
+add({title:"מערכת CRIS האוניברסיטאית", si:2, text:"מערכת CRIS אוניברסיטאית Current Research Information System תוצרת מחקרית טיוב ועדכון הפקולטה לרפואה רפואת שיניים חשיבות לחוקרים ולמוסד תקצוב נראות קידום מדדים דירוגים בינלאומיים "+txt(itc1.join(" ")+itc3.join(" ")), html: wrap(2, `
+  ${band(2,"מערכת CRIS האוניברסיטאית")}
+  <div style="display:flex;flex-direction:column;gap:12px;margin-top:0">
+  <div style="margin-bottom:-12px">${item(2,"הכירו","מהו CRIS מוסדי?",itc1)}</div>
+  <div style="margin-bottom:-12px">${item(2,"חשוב לדעת","למה זה חשוב לחוקרות/ים ולמוסד?",itc3)}</div>
+  <div class="box" style="margin:0;font-size:15.5px;line-height:1.4;font-weight:700;padding:10px 14px"><b>2026:</b> המשכנו בטיוב ובעדכון התוצרת המחקרית של שתי הפקולטות.</div>
+  <a href="https://cris.huji.ac.il/" target="_blank" rel="noopener" style="align-self:center;display:inline-block;background:${S(2).color};color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;border-radius:20px;padding:6px 18px;margin-top:-4px">לפורטל ה-CRIS של האוניברסיטה העברית ←</a></div>`)});
+
+const it11a=["גישה לכל קהילת הספרייה, כולל קלינאיות/ים.","<b>AI Suggested Results:</b> קטע תוכן רלוונטי בראש דף התוצאות, שחוסך קליקים.","<b>בטיחות תרופתית:</b> Rx Transitions for Mental Health, Kidney Dosing Tool ובדיקת אינטראקציות.","<b>תמיכה בהחלטות:</b> Advanced Pathways ו-Lab Interpretation."];
+const it11b=["שאלות בשפה טבעית, כולל תרחישים קליניים מורכבים.","<b>עיגון מלא:</b> התשובות נשענות רק על תוכן UpToDate שנבדק על ידי עמיתים, ולא על הרשת הפתוחה.","כל תשובה מגיעה עם ציטוטים והפניות לפרקים המקוריים, לאימות בלחיצה.","הספרייה מסייעת בגישה, בניסוח שאילתות ובהדרכות."];
+add({title:"UpToDate", si:3, text:"UpToDate Enterprise Expert AI "+txt(it11a.join(" ")+it11b.join(" ")), html: wrap(3, `
+  ${band(3,"UpToDate ו-AI")}
+  <div class="logos" style="justify-content:space-between;align-items:center;margin-bottom:4px"><img src="img/uptodate.jpg" alt="UpToDate" style="height:54px"><a href="https://huji.primo.exlibrisgroup.com/permalink/972HUJI_INST/1v3jhpb/alma990015752950203701" target="_blank" rel="noopener" style="background:${S(3).color};color:#fff;text-decoration:none;font-weight:700;font-size:14px;border-radius:22px;padding:9px 18px;box-shadow:0 3px 10px ${S(3).color}55;white-space:nowrap">כניסה ל-UpToDate ←</a></div>
+  ${item(3,"ינואר 2026","שדרוג לגרסת Enterprise Edition",it11a)}
+  ${item(3,"אוקטובר 2026","UpToDate Expert AI: בינה מלאכותית ורפואה מבוססת ראיות",it11b)}`)});
+
+const it12a=["עוזר מחקר מבוסס בינה מלאכותית גנרטיבית, בתוך מאגר Web of Science.","חיפוש בשפה טבעית, סיכומים, התחלת סקירת ספרות, איתור כתב עת לפרסום ואיתור מומחיות/ים.","ויזואליזציות של קשרים בין מאמרים ושל מגמות.","גישה מדף מאגרי המידע או מהקטלוג (עדיף אחרי כניסה לחשבון האישי)."];
+const it12b=["צ׳אט כמו מורה פרטי (גם בעברית), עם הפניות לחומרי לימוד ולסרטונים.","התשובות נשאבות מספרי לימוד של Elsevier, וכך מובטחת אמינות מדעית.","יצירת כרטיסיות למידה (Flashcards) ותרגול אישי."];
+add({title:"Web of Science ו-Osmosis", si:3, text:"Web of Science Research Assistant Osmosis AI "+txt(it12a.join(" ")+it12b.join(" ")), html: wrap(3, `
+  ${band(3,"עוזרי מחקר ולמידה")}
+  <div class="logos"><img src="img/wos.jpg" alt="Web of Science"><img src="img/osmosis.jpg" alt="Osmosis AI"></div>
+  <div style="display:flex;gap:8px;margin:0 0 10px"><a href="https://huji.primo.exlibrisgroup.com/permalink/972HUJI_INST/4qmmcn/alma990004468510203701" target="_blank" rel="noopener" style="flex:1;text-align:center;background:${S(3).color};color:#fff;text-decoration:none;font-weight:700;font-size:13px;border-radius:22px;padding:8px 6px;box-shadow:0 3px 10px ${S(3).color}55;white-space:nowrap">Web of Science ←</a><a href="https://huji.primo.exlibrisgroup.com/permalink/972HUJI_INST/1v3jhpb/alma9920917464803701" target="_blank" rel="noopener" style="flex:1;text-align:center;background:${S(3).color};color:#fff;text-decoration:none;font-weight:700;font-size:13px;border-radius:22px;padding:8px 6px;box-shadow:0 3px 10px ${S(3).color}55;white-space:nowrap">Osmosis ←</a></div>
+  ${item(3,"ינואר 2026","Web of Science Research Assistant",it12a)}
+  ${item(3,"אפריל 2026","Osmosis AI: בינה מלאכותית גם באוסמוזיס",it12b)}`)});
+
+add({title:"מנוי Covidence", si:3, text:"Covidence מנוי סקירות שיטתיות סקירות מיפוי הפקולטה לרפואה "+txt(it13a.join(" ")), html: wrap(3, `
+  ${band(3,"מנוי Covidence")}
+  <div class="big" style="gap:14px"><div class="logos" style="margin:0;justify-content:center"><img src="img/covidence.jpg" alt="Covidence" style="height:84px"></div>
+  ${item(3,"פברואר 2026","מנוי Covidence לפקולטה לרפואה",it13a)}
+  <div class="box">רכשנו את המנוי כדי לתמוך בעבודה המשותפת: הספרייה מלווה את הצוות מתכנון החיפוש, דרך סינון המאמרים, ועד כתיבת הסקירה.</div></div>`)});
+
+add({title:"HUJIFIND והלומדה", si:4, text:"HUJIFIND קטלוג חדש ממשק לומדה להכרת הספרייה הרפואית "+txt(it14a.join(" ")), html: wrap(4, `
+  ${band(4,"קטלוג חדש ולומדה")}
+  <div class="big">${item(4,"אוקטובר 2026","HUJIFIND: ממשק הקטלוג התחדש",it14a)}
+  <div style="text-align:center"><a href="https://huji.primo.exlibrisgroup.com/nde/home?vid=972HUJI_INST:HUJI_NDE&amp;lang=en" target="_blank" rel="noopener" style="display:inline-block;background:${S(4).color};color:#fff;text-decoration:none;font-weight:700;font-size:14px;border-radius:22px;padding:8px 22px;box-shadow:0 3px 10px ${S(4).color}55">כניסה ל-HUJIFIND ←</a></div>
+  <div class="item" style="--qc:${S(4).color};display:flex;gap:11px;align-items:stretch;padding:12px 12px">
+    <img src="img/lumda.jpg" alt="לומדה להכרת הספרייה הרפואית" style="width:104px;border-radius:10px;object-fit:cover;flex:none">
+    <div><span class="date" style="font-size:12px;font-weight:700;color:#fff;background:${S(4).color};border-radius:10px;padding:2px 9px">14.12.2026</span>
+      <h4 style="margin-top:8px">לומדה חדשה להכרת הספרייה</h4>
+      <div style="font-size:13.4px;line-height:1.45">לומדה אינטראקטיבית להיכרות עם הספרייה, לקהילה החדשה והוותיקה, בעברית ובאנגלית.<br><a href="${TOUR_HE}" target="_blank" rel="noopener">עברית</a> · <a href="${TOUR_EN}" target="_blank" rel="noopener">English</a> · <a href="${TOUR_GUIDE}" target="_blank" rel="noopener">מדריכי הספרייה</a></div></div>
+  </div></div>`)});
+
+/* 4 – who came */
+add({title:"הדרכות וסיורים: מי הגיעו אלינו", si:5, html: wrap(5, `
+  ${band(5,"הדרכות וסיורים: מי הגיעו אלינו?")}
+  <div class="box"><b>סמסטר א׳:</b> מתחילת אוקטובר ועד אמצע נובמבר פגשנו מאות סטודנטיות/ים, מתמחות/ים וחוקרות/ים – בכיתות, בזום ובין מדפי הספרייה.</div>
+  <div class="sub-h">האוכלוסיות שהדרכנו</div>
+  <div class="pills" style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+    ${["🩺|בית הספר לרפואה: שנה א׳ ומתמחות/ים לרפואת המשפחה","🧬|מדעים ביו-רפואיים: שנים א׳ ו-ג׳","💉|בית הספר לסיעוד: שנה א׳ ותואר שני","💊|בית הספר לרוקחות: שנה א׳ ורוקחות קלינית (תואר שני)","🌍|בית הספר לבריאות הציבור: שנים א׳ ו-ב׳","🧩|בית הספר לריפוי בעיסוק: שנה א׳ ותואר שני","🪥|לימודי שיננות","🦷|הפקולטה לרפואת שיניים: שנה ד׳","🎒|תלמידות/ים בתיכון","📚|מידענות – מכללת דוד ילין"].map(t=>{const [e,x]=t.split("|");return `<span class="pill" style="background:${S(5).color}18;display:flex;align-items:center;gap:7px;box-sizing:border-box;padding:9px 9px;font-size:12.6px;line-height:1.3;border-radius:14px"><span style="font-size:20px;line-height:1;flex:none;width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px #0002">${e}</span>${x}</span>`}).join("")}
+  </div>`)});
+
+/* 5 – types of sessions */
+add({title:"שלושה סוגי מפגשים", si:5, html: wrap(5, `
+  ${band(5,"שלושה סוגי מפגשים")}
+  <div class="item" style="padding:9px 12px;margin-bottom:8px"><h4>הדרכות בסיסיות לשנה א׳</h4><div style="font-size:13px;line-height:1.4">המפגש הראשון עם הספרייה: משאבים, שירותים וחיפוש מידע בסיסי.</div></div>
+  <div class="item" style="padding:9px 12px;margin-bottom:8px"><h4>הדרכות מתקדמות במסגרת קורסים</h4><div style="font-size:13px;line-height:1.4">אוריינות מידע, ניהול ציטוטים (EndNote) וכלי מחקר. השנה הוספנו התייחסות לרכיבי בינה מלאכותית במשאבי מידע רפואיים: איך משתמשים בהם נכון, ומה המגבלות.</div></div>
+  <div class="item" style="padding:9px 12px;margin-bottom:10px"><h4>היכרות וסיורים</h4><div style="font-size:13px;line-height:1.4">בבניין הספרייה, במוזיאון ההיסטוריה של הרפואה, בחדר CTOUCH ובחדר ה-VR. רבות ורבים מופתעות/ים לגלות שהספרייה היא הרבה יותר ממקום ללמוד בו.</div></div>
+  <div class="sub-h">איפה פגשנו אתכם</div>
+  <div class="pills"><span class="pill" style="background:#16a9c418">🏛️ פרונטלי בספרייה</span><span class="pill" style="background:#16a9c418">💻 בזום</span><span class="pill" style="background:#16a9c418">▶️ בהקלטות לצפייה בכל שעה</span></div>
+  <p style="font-size:13.5px;margin:10px 0 0;line-height:1.4"><b>ההדרכות ממשיכות גם בסמסטר ב׳.</b> מרצות/ים – אפשר לתאם הדרכה מותאמת לקורס. סטודנטיות/ים שפספסו – פנו אלינו. <a href="mailto:mdlibinfo@savion.huji.ac.il">mdlibinfo@savion.huji.ac.il</a></p>`)});
+
+
+const c7=[["intl","בריאות הציבור (בינלאומי)","הדרכת ספרייה בסיסית: הוצגו משאבי הספרייה והשירותים שאנו מספקים."],
+ ["pharm","רוקחות קלינית","הדרכה על חיפוש במאגרי מידע, בהקשר של תחום הרוקחות."],
+ ["family","מתמחות/ים ברפואת משפחה","הדרכה בנושא EBM: משאבים, אופן הגישה אליהם, וסקירה על שילוב רכיבי AI."],
+ ["dental","לימודי שיננות","הצגת משאבי הספרייה ואופן השימוש בהם, וסקירה על מבנה הספרייה ושירותיה."]];
+add({title:"הדרכות לפי תוכניות לימוד", si:6, html: cardPage(6,"הדרכות לפי תוכניות לימוד",c7), text:c7.map(c=>c[1]+" "+c[2]).join(" ")});
+
+const c6=[["nativot","פרחי הרפואה מנתיבות","התלמידות והתלמידים קיבלו הדרכה על משאבי מידע מתקדמים וסיירו בספרייה."],
+ ["ashdod","תלמידות/ים מתיכון באשדוד","קבוצת תלמידות/ים שאירחנו לסיור קצר בספרייה הרפואית."],
+ ["amit","כיתה ח׳ מאמי״ת י׳ אשדוד","סיור כולל משאבים ייחודיים לתחומי הרפואה וביקור במוזיאון ההיסטוריה של הרפואה."],
+ ["yellin","מכללת דוד ילין","סטודנטיות/ים ללימודי התעודה במידענות וספרנות: הדרכה על הספרייה, משאביה וחידושים במידענות רפואית."]];
+add({title:"ביקורי קבוצות", si:6, html: cardPage(6,"קבוצות שביקרו אצלנו",c6), text:c6.map(c=>c[1]+" "+c[2]).join(" ")});
+
+const c8=[["mph","הדרכה ראשונה לשנה״ל תשפ״ז","הסטודנטיות/ים לתואר שני בבריאות הציבור היו הראשונות/ים להדרכה בשנת הלימודים החדשה."],
+ ["orient","יום אוריינטציה","איחלנו לכולן/ם שנת לימודים פורה, מוצלחת ומהנה, ונשמח לראות אתכן/ם במהלך השנה."],
+ ["librarians","יום עיון רשות הספריות","שמחנו לארח את ספרני וספרניות האוניברסיטה העברית ליום עיון פורה."],
+ ["pulse","אירוע חדשנות HUJIPulse","״איך להפוך ידע רפואי לחדשנות אמיתית?״ – ערב בספרייה, 18.1.2026."]];
+add({title:"פתיחת שנה ואירועים מקצועיים", si:6, html: cardPage(6,"פתיחת שנה ואירועים מקצועיים",c8), text:c8.map(c=>c[1]+" "+c[2]).join(" ")});
+
+/* 9 – House + Pitt */
+add({title:"האוס והפיט בספרייה", si:7, text:"האוס בספרייה הרפואית הקרנות פרקי הסדרה הרצאות נלוות אנשי ונשות הפקולטה הפיט The Pitt יום האחות בת עמי גיתית חדשי אתי שאולוף", html: wrap(7, `
+  ${band(7,"סדרות, שיחות וקהל")}
+  <div class="sub-h">האוס בספרייה הרפואית 🩺🎥</div>
+  <div class="trio"><img src="img/house1.jpg" alt="הקרנת האוס"><img src="img/house2.jpg" alt="קהל בהקרנה"><img src="img/house3.jpg" alt="קהל באולם"><img src="img/house4.jpg" alt="קהל בהקרנה" style="grid-column:span 3;aspect-ratio:1.9"><img src="img/house5.jpg" alt="הקרנה עם כריות ופינות ישיבה" style="grid-column:span 3;aspect-ratio:1.9"></div>
+  <div style="font-size:13px;margin-bottom:12px">הקרנות של פרקי הסדרה, בליווי הרצאות נלוות של אנשי ונשות הפקולטה.</div>
+  <div class="sub-h">ה״פיט״ (The Pitt) בספרייה</div>
+  <div class="card"><img src="img/pitt.jpg" alt="הקרנת הפיט" style="width:150px" loading="lazy"><div class="tx" style="font-size:13px"><b>12.5.2026, 18:30, קומה 2</b>לרגל יום האחות הוקרן פרק מתוך הסדרה, העוסק בליווי המקצועי והאנושי של צוות האחיוּת למטופלת שהגיעה למיון לאחר תקיפה מינית. אחרי ההקרנה: שיחה עם צוות מרכז ״בת עמי״ בהדסה – גיתית חדשי ואתי שאולוף.</div></div>`)});
+
+/* 10 – culture 2 */
+const c10=[["hanukkah","הדלקת נרות בחנוכה","הדלקת נרות בספרייה הרפואית לכל אורך החג."],
+ ["study","Study Break, 7.7.2026","הפסקת כיבוד בתקופת המבחנים."],
+ ["bears","בית חולים לדובים","הספרייה אירחה תחנות טיפול במסגרת ״בית חולים לדובים״ בקמפוס עין כרם, לזכרם של כרמל גת ואיל ברקוביץ ז״ל. איזה יופי של מיזם!"]];
+function hanCard(c){return `<div class="card" style="flex-direction:column"><div class="tx" style="padding:7px 10px 4px"><b>${c[1]}</b>${c[2]}</div><div style="display:flex;gap:5px;padding:0 8px 8px"><img src="img/hanukkah.jpg" alt="הדלקת נרות" style="flex:1;width:0;height:92px;border-radius:8px"><img src="img/hanuk2.jpg" alt="חנוכיית הספרייה" style="flex:1;width:0;height:92px;border-radius:8px"><img src="img/hanuk3.jpg" alt="הדלקת נרות בספרייה" style="flex:1;width:0;height:92px;border-radius:8px"></div></div>`}
+add({title:"חנוכה, Study Break ובית חולים לדובים", si:7, html: wrap(7,`${band(7,"חגים, מבחנים ומיזם לילדים")}<div class="cards three">${hanCard(c10[0])}${c10.slice(1).map(c=>`<div class="card"><img src="img/${c[0]}.jpg" alt="${c[1]}" loading="lazy"><div class="tx"><b>${c[1]}</b>${c[2]}</div></div>`).join("")}</div>`), text:c10.map(c=>c[1]+" "+c[2]).join(" ")});
+
+
+/* 19 – contact */
+add({title:"צרו קשר", si:8, text:"צרו קשר בלוג הספרייה טלפון 02-6758791 דוא״ל Linktree אינסטגרם פייסבוק הדרכה מותאמת", html: wrap(8, `
+  ${band(8,"נשמח לשמוע מכם!")}
+  <p class="lead" style="margin-bottom:10px;font-size:14.5px">שאלה, רעיון או בקשה להדרכה? בחרו ערוץ:</p>
+  <div class="ways">
+    <div><span class="ic">☎️</span><span><b>טלפון</b><a href="tel:026758791">02-6758791</a></span></div>
+    <div><span class="ic">✉️</span><span><b>דוא״ל</b><a href="mailto:${MAIL}">${MAIL}</a></span></div>
+    <div><span class="ic">🔗</span><span><b>כל הערוצים במקום אחד</b><a href="${LINKTREE}" target="_blank" rel="noopener">linktr.ee/berman_medical_library</a><span style="display:block;font-weight:400;font-size:12.5px;color:var(--muted)">כולל אינסטגרם ופייסבוק</span></span></div>
+    <div><span class="ic">📰</span><span><b>בלוג הספרייה</b><a href="${BLOG}" target="_blank" rel="noopener">חדשות ועדכונים מהספרייה</a></span></div>
+    <div><span class="ic">🎓</span><span><b>הדרכות וסיורים</b>תיאום הדרכה מותאמת לקורס או סיור בספרייה: <a href="mailto:mdlibinfo@savion.huji.ac.il">mdlibinfo@savion.huji.ac.il</a></span></div>
+    <div><span class="ic">📍</span><span><b>פיזית</b>עמדת הייעץ בקומת הכניסה, עין כרם</span></div>
+  </div>`)});
+
+/* 20 – back cover */
+add({cls:"backcover", title:"כריכה אחורית", html:`
+  <div class="pg" style="justify-content:space-between;padding:26px 40px 64px">
+    <div class="logo" style="padding:6px 12px;margin-bottom:0;border-radius:12px"><img src="img/logo-new.png" style="width:56px" alt="הספרייה הרפואית"></div>
+    <h3>תודה על שנת</h3>
+    <div class="year2" style="font-family:'Amatic SC'">2026</div>
+    <p style="margin:0;font-size:17px;font-weight:700;text-shadow:0 1px 6px #0004">מחכות ומחכים לראותכן/ם גם ב-2027</p>
+    <div class="card2" style="margin-top:0">☎️ 02-6758791<br>✉️ ${MAIL}</div>
+    <div style="display:flex;gap:22px;justify-content:center"><a href="https://he-il.facebook.com/%D7%94%D7%A1%D7%A4%D7%A8%D7%99%D7%94-%D7%94%D7%A8%D7%A4%D7%95%D7%90%D7%99%D7%AA-%D7%A2%D7%A9-%D7%91%D7%A8%D7%9E%D7%9F-%D7%94%D7%90%D7%95%D7%A0%D7%99%D7%91%D7%A8%D7%A1%D7%99%D7%98%D7%94-%D7%94%D7%A2%D7%91%D7%A8%D7%99%D7%AA-Berman-Medical-Library-186533684265/" target="_blank" rel="noopener" aria-label="פייסבוק" style="display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;color:#fff;font-size:11.5px;font-weight:700;text-shadow:0 1px 5px #0006"><span style="width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px #0004"><svg width="26" height="26" viewBox="0 0 24 24"><path fill="#1877f2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></span>פייסבוק</a><a href="https://www.instagram.com/berman_medical_library/" target="_blank" rel="noopener" aria-label="אינסטגרם" style="display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;color:#fff;font-size:11.5px;font-weight:700;text-shadow:0 1px 5px #0006"><span style="width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px #0004"><svg width="26" height="26" viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".65" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="url(#ig)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="url(#ig)" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#d62976"/></svg></span>אינסטגרם</a><a href="https://linktr.ee/berman_medical_library" target="_blank" rel="noopener" aria-label="לינקטרי" style="display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;color:#fff;font-size:11.5px;font-weight:700;text-shadow:0 1px 5px #0006"><span style="width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px #0004"><svg width="26" height="26" viewBox="0 0 24 24"><g fill="#43e660"><path d="M12 1.5l2.2 3.6-1.1 .2v3.1l3.1-3 3 2.9-3.2 2.8H21v4h-5.3l3.2 3-3 2.9-3.9-3.9V22h-4v-6.9l-3.9 3.9-3-2.9 3.2-3H1v-4h5.4L3.2 8.1l3-2.9 3.1 3V5.3l-1.1-.2z"/></g><path fill="#1c8a3a" d="M10.9 15.2h2.2V22h-2.2z"/></svg></span>לינקטרי</a></div>
+    <button class="chip link" data-go="3" style="margin-top:0;background:#fff;border:0">☰ חזרה לתוכן העניינים</button>
+    <span class="credit" style="left:14px;right:14px;text-align:center;bottom:12px">מוזיאון היסטוריה של הרפואה (קומה 3 בספרייה) · צילום: יונית שילר</span>
+  </div>`});
+
+const PAGES = pages.length;
+const N = Math.ceil(PAGES/2);
+const sectionOf = p => SECTIONS.find(s=>p>=s.from && p<=s.to);
+
+/* ---- build leaves ---- */
+const book = document.getElementById("book");
+const leaves = [];
+for(let i=0;i<N;i++){
+  const leaf = document.createElement("div");
+  leaf.className = "leaf";
+  const f = pages[2*i], b = pages[2*i+1];
+  leaf.innerHTML = `
+    <div class="face front ${f.cls||""}">${f.html}${f.cls?"":`<div class="pgno">${2*i+1}</div>`}</div>
+    <div class="face back ${b&&b.cls||""}">${b?b.html:""}${b&&!b.cls?`<div class="pgno">${2*i+2}</div>`:""}</div>`;
+  book.appendChild(leaf);
+  leaves.push(leaf);
+}
+
+/* tabs */
+const tabs = document.getElementById("tabs");
+SECTIONS.forEach(s=>{
+  const t = document.createElement("button");
+  t.className="tab"; t.style.background=s.color; t.dataset.go=s.from; t.dataset.to=s.to;
+  t.innerHTML = `${s.n}<span class="tip">${s.name}</span>`;
+  t.setAttribute("aria-label", s.name);
+  tabs.appendChild(t);
+});
+
+/* ---- state ---- */
+let page = 1, k = 0, mobile = false, restTimer = null, soundOn = false;
+const DUR = 750;
+function restZ(){ leaves.forEach((l,i)=>{ l.style.zIndex = l.classList.contains("turned") ? i+1 : N-i+N; }); }
+restZ();
+
+function setK(t){
+  t = Math.max(0, Math.min(N, t));
+  if(t===k) return;
+  const fwd = t>k, list = [];
+  if(fwd) for(let i=k;i<t;i++) list.push(i); else for(let i=k-1;i>=t;i--) list.push(i);
+  const gap = list.length>1 ? Math.max(60, 420/list.length) : 0;
+  list.forEach((idx,j)=>{
+    setTimeout(()=>{
+      leaves[idx].style.zIndex = 200 + j;
+      leaves[idx].classList.toggle("turned", fwd);
+      if(j===0 || j===list.length-1) flipSound();
+    }, j*gap);
+  });
+  k = t;
+  clearTimeout(restTimer);
+  restTimer = setTimeout(restZ, list.length*gap + DUR + 60);
+}
+
+function render(){
+  setK(Math.floor(page/2));
+  let x;
+  if(mobile) x = (page%2===1) ? 0 : -W;
+  else x = k===0 ? W/2 : (k===N ? -W/2 : 0);
+  book.style.transform = `translateX(${x}px)`;
+  tabs.classList.toggle("hide", k===0 || k===N);
+  const visible = mobile ? [page] : [2*k, 2*k+1].filter(p=>p>=1&&p<=PAGES);
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on", visible.some(p=>p>=+t.dataset.go && p<=+t.dataset.to)));
+  document.getElementById("prev").disabled = mobile ? page<=1 : k===0;
+  document.getElementById("next").disabled = mobile ? page>=PAGES : k===N;
+  let label;
+  if(page===1) label="כריכה";
+  else if(page===PAGES && (mobile || k===N)) label="כריכה אחורית";
+  else {
+    const sec = visible.map(sectionOf).find(Boolean);
+    label = sec ? `פרק ${sec.n}: ${sec.name}` : "פתח דבר ותוכן עניינים";
+  }
+  document.getElementById("pageLabel").textContent = label;
+  document.getElementById("barFill").style.width = ((mobile?page:Math.min(PAGES,2*k+1)) / PAGES*100) + "%";
+  try{ history.replaceState(null, "", location.pathname + location.search + (page>1 ? "#p"+page : "")); }catch(e){}
+}
+function goPage(p){ page = Math.max(1, Math.min(PAGES, p)); render(); }
+function next(){ mobile ? goPage(page+1) : goPage(2*(k+1)); }
+function prev(){ mobile ? goPage(page-1) : goPage(k-1<=0 ? 1 : 2*(k-1)); }
+
+/* ---- layout / scaling ---- */
+const viewport = document.getElementById("viewport"), scaler = document.getElementById("scaler");
+function layout(){
+  const vw = innerWidth, vh = innerHeight - 64 - 76;
+  mobile = vw < 820;
+  let s;
+  if(mobile){ s = Math.min((vw-24)/W, (vh-16)/H); viewport.style.width = W*s+"px"; }
+  else { s = Math.min((vw-80)/(2*W), (vh-50)/H, 1.25); viewport.style.width = 2*W*s+"px"; }
+  viewport.style.height = H*s + "px";
+  viewport.classList.toggle("mobile", mobile);
+  scaler.style.transform = `scale(${s})`;
+  if(!mobile) page = Math.max(1, 2*Math.floor(page/2)) || 1;
+  render();
+}
+addEventListener("resize", layout);
+
+/* ---- interactions ---- */
+book.addEventListener("click", e=>{
+  const go = e.target.closest("[data-go]");
+  if(go){ e.stopPropagation(); goPage(+go.dataset.go); return; }
+  if(e.target.closest("button,a,input")) return;
+  const face = e.target.closest(".face");
+  if(!face) return;
+  face.classList.contains("front") ? next() : prev();
+});
+document.getElementById("next").onclick = next;
+document.getElementById("prev").onclick = prev;
+addEventListener("keydown", e=>{
+  if(e.target.tagName==="INPUT") return;
+  if(e.key==="ArrowLeft") next();
+  if(e.key==="ArrowRight") prev();
+  if(e.key==="Home") goPage(1);
+  if(e.key==="/"){ e.preventDefault(); qInput.focus(); }
+});
+let tx=null, ty=null;
+viewport.addEventListener("touchstart", e=>{ tx=e.touches[0].clientX; ty=e.touches[0].clientY; }, {passive:true});
+viewport.addEventListener("touchend", e=>{
+  if(tx===null) return;
+  const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)) dx>0 ? next() : prev();
+  tx=null;
+});
+
+/* search – over every page's text */
+const qInput = document.getElementById("q"), results = document.getElementById("results");
+const INDEX = pages.map((p,i)=>({page:i+1, title:p.title, color:(sectionOf(i+1)||{color:"#2f6fe4"}).color, txt:(p.title+" "+(p.text||txt(p.html))).toLowerCase()}));
+let hits = [], hl = 0;
+function doSearch(){
+  const v = qInput.value.trim();
+  if(!v){ results.classList.remove("open"); return; }
+  const words = v.toLowerCase().split(/\s+/);
+  hits = INDEX.filter(o=>o.page>1 && words.every(w=>o.txt.includes(w)))
+    .sort((a,b)=>words.filter(w=>b.title.toLowerCase().includes(w)).length - words.filter(w=>a.title.toLowerCase().includes(w)).length);
+  hl = 0;
+  results.innerHTML = hits.length ? hits.map((o,j)=>`<button class="${j===0?"hl":""}" data-p="${o.page}">
+      <span class="num" style="background:${o.color}">עמ׳ ${o.page}</span>${o.title}</button>`).join("")
+    : `<div class="none">לא נמצאו תוצאות ל״${v.replace(/[<>&]/g,"")}״</div>`;
+  results.classList.add("open");
+}
+function pick(p){ results.classList.remove("open"); qInput.blur(); goPage(p); }
+qInput.addEventListener("input", doSearch);
+qInput.addEventListener("focus", doSearch);
+qInput.addEventListener("keydown", e=>{
+  if(e.key==="Enter" && hits[hl]) pick(hits[hl].page);
+  if(e.key==="Escape"){ qInput.value=""; results.classList.remove("open"); qInput.blur(); }
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+    e.preventDefault(); if(!hits.length) return;
+    hl = (hl + (e.key==="ArrowDown"?1:-1) + hits.length) % hits.length;
+    [...results.children].forEach((b,j)=>b.classList.toggle("hl", j===hl));
+  }
+});
+results.addEventListener("mousedown", e=>{ const b=e.target.closest("[data-p]"); if(b){ e.preventDefault(); pick(+b.dataset.p); } });
+document.addEventListener("click", e=>{ if(!e.target.closest(".search")) results.classList.remove("open"); });
+
+/* share */
+const toast = document.getElementById("toast");
+function showToast(t){ toast.textContent=t; toast.classList.add("show"); setTimeout(()=>toast.classList.remove("show"),1800); }
+document.getElementById("share").onclick = ()=>{
+  const url = location.href;
+  (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(
+    ()=>showToast("הקישור לעמוד הזה הועתק ✓"), ()=>showToast(url));
+};
+
+/* sound */
+let actx = null;
+function flipSound(){
+  if(!soundOn) return;
+  actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+  const d = .38, n = actx.createBuffer(1, actx.sampleRate*d, actx.sampleRate), ch = n.getChannelData(0);
+  for(let i=0;i<ch.length;i++) ch[i] = (Math.random()*2-1) * Math.pow(1-i/ch.length, 2);
+  const src = actx.createBufferSource(); src.buffer = n;
+  const f = actx.createBiquadFilter(); f.type="bandpass"; f.Q.value=.8;
+  f.frequency.setValueAtTime(3200, actx.currentTime); f.frequency.exponentialRampToValueAtTime(700, actx.currentTime+d);
+  const g = actx.createGain(); g.gain.setValueAtTime(0, actx.currentTime);
+  g.gain.linearRampToValueAtTime(.35, actx.currentTime+.05); g.gain.exponentialRampToValueAtTime(.001, actx.currentTime+d);
+  src.connect(f).connect(g).connect(actx.destination); src.start();
+}
+const soundIcon = document.getElementById("soundIcon");
+function paintSound(){ soundIcon.innerHTML = soundOn ? ICON.on : ICON.off; }
+document.getElementById("sound").onclick = ()=>{ soundOn=!soundOn; paintSound(); if(soundOn) flipSound(); };
+paintSound();
+
+function fromHash(){ const m = location.hash.match(/^#p(\d+)$/); return m ? +m[1] : 1; }
+page = fromHash();
+layout();
+</script>
+</body>
+</html>
